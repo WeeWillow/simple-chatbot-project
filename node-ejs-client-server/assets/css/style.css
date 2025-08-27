@@ -1,0 +1,57 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-weight: normal;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  background: hotpink;
+  width: 100%;
+  height: 100%;
+}
+
+.chat-area {
+  height: 200px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+
+  .chat-bubble {
+    background: grey;
+    padding: .75rem 1rem;
+    border-radius: .5rem ;
+    width: 75%;
+  }
+  
+  .user-message {
+    border: 2px solid red;
+    align-self: end;
+  }
+  .chat-message {
+    border: 2px solid green;
+    align-self: start;
+  }
+}
+
+.message-box {
+  padding: .5rem .75rem;
+  background: red;
+}
+
+@media screen and (max-width: 700px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2vh;
+  }
+}
