@@ -3,45 +3,33 @@
 
   <head>
     <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My awesome server</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="./assets/js/server.js" defer></script>
+    <title>Document</title>
   </head>
 
-  <body>
-    <form method="POST" action="/submit">
-      <input type="text" name="name" placeholder="Please enter your name">
-      <input type="text" name="age" placeholder="Indtast din alder">
-      <button type="submit">Send</button>
-    </form>
+  <body class="noise">
+    <main class="backdrop-overlay">
 
-    <% if (error) { %>
-      <p style="color: red;">
-        <%= error %>
-      </p>
-      <% } %>
+      <section class="chat-area">
+        <% messages.forEach(msg=> { %>
+          <div class="chat-bubble <%= msg.sender === 'Bruger' ? 'user-message' : 'chat-message' %>">
+            <p>
+              <%= msg.text%>
+            </p>
+          </div>
+          <% }) %>
+      </section>
 
-        <% if (name) { %>
-          <h1>Hello <%= name %> (<%= age %> år) 👋</h1>
-          <% } %>
-
-            <ul>
-              <% names.forEach(n=> { %>
-                <li>
-                  <%= n %>
-                </li>
-                <% }) %>
-            </ul>
-
-
+      <form class="message-box" method="POST" action="/chat">
+        <input class="message-box-textfield" type="text" name="message" placeholder="Skriv din besked her" required>
+        <button type="submit" class="message-box-btn">&#10148;</button>
+      </form>
+    </main>
   </body>
-  <style>
-    form {
-      padding: .5rem;
-
-      input {
-        margin: .2rem;
-      }
-    }
-  </style>
 
 </html>

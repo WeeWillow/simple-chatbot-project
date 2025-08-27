@@ -2,11 +2,10 @@
   "name": "node-ejs-client-server",
   "version": "1.0.0",
   "description": "A simple Node.js Express server with EJS templating",
-  "main": "server.js",
+  "main": "js/server.js",
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch js/server.js"
   },
   "keywords": [
     "node",

@@ -49,16 +49,15 @@ main {
     border-radius: 10rem;
     width: 75%;
     border: 1px solid transparent;
-    box-shadow: 10px 20px 10px -10px rgba(0, 0, 0, 0.34);
   }
-
+  
   .user-message {
+    box-shadow: 10px 20px 10px -10px rgba(0, 0, 0, 0.34);
     border-color: hsl(243, 43%, 45%);
     background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
     align-self: end;
   }
   .chat-message {
-    border-color: hsl(243, 30%, 20%);
     background: hsl(243, 30%, 14%);
     align-self: start;
   }
