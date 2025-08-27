@@ -17,6 +17,9 @@ main {
   gap: 2rem;
   height: 100dvh;
   z-index: 1;
+  padding: 4vh 4vh 2vh;
+  margin: 0 auto;
+  max-width: 1000px;
 }
 
 .noise {
@@ -39,15 +42,14 @@ main {
   flex-direction: column;
   gap: 0.75rem;
   color: rgba(255, 255, 255, 0.7);
+  overflow-y: auto;
 
   .chat-bubble {
     padding: 0.7rem 1rem 0.85rem;
     border-radius: 10rem;
     width: 75%;
     border: 1px solid transparent;
-    box-shadow:
-      5px 10px 4px -12px rgba(255, 255, 255, 0.177) inset,
-      10px 20px 10px -10px rgba(0, 0, 0, 0.34);
+    box-shadow: 10px 20px 10px -10px rgba(0, 0, 0, 0.34);
   }
 
   .user-message {
@@ -70,19 +72,44 @@ main {
   .message-box-textfield {
     flex: 1 1 0;
     min-width: 0;
+    border-radius: 10rem;
+    height: 100%;
+    border: 1px solid transparent;
+    background: hsl(243, 30%, 14%);
+    padding: 0.2rem 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 150ms ease-in-out;
+    &:focus-visible {
+      outline: 1px solid hsl(243, 43%, 45%);
+    }
+    &:hover {
+      border: 1px solid hsl(243, 43%, 45%);
+    }
   }
 
   .message-box-btn {
     flex: 0 0 content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-width: 0;
-    padding: .5rem;
+    padding: 0.7rem 0.75rem 0.75rem 0.9rem;
+    font-size: 1.5rem;
     border-radius: 50rem;
     aspect-ratio: 1/1;
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid hsl(243, 43%, 45%);
+    background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
+    transition: all 150ms ease-in-out;
+    &:hover {
+      cursor: pointer;
+      transform: scale(1.03);
+    }
   }
 }
 
 @media screen and (max-width: 700px) {
   main {
-    padding: 4vh 2vh;
+    padding: 4vh 2vh 2vh;
   }
 }
