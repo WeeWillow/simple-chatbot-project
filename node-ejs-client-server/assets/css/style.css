@@ -6,32 +6,37 @@
   font-weight: normal;
 }
 
-body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-main {
-  background: hotpink;
-  width: 100%;
+html, body {
   height: 100%;
 }
 
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  height: 100dvh;
+}
+
+.noise {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(44deg,rgb(25, 17, 31) 20%, rgb(25, 26, 52) 60%, rgb(65, 47, 92) 100%), url(https://grainy-gradients.vercel.app/noise.svg);
+}
+
 .chat-area {
-  height: 200px;
+  height: 100%;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: .75rem;
+  gap: 0.75rem;
 
   .chat-bubble {
     background: grey;
-    padding: .75rem 1rem;
-    border-radius: .5rem ;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
     width: 75%;
   }
-  
+
   .user-message {
     border: 2px solid red;
     align-self: end;
@@ -43,15 +48,11 @@ main {
 }
 
 .message-box {
-  padding: .5rem .75rem;
   background: red;
 }
 
 @media screen and (max-width: 700px) {
   main {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    padding: 2vh;
+    padding: 4vh 2vh;
   }
 }
