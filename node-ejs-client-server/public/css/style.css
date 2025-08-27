@@ -47,7 +47,8 @@ main {
   .chat-bubble {
     padding: 0.7rem 1rem 0.85rem;
     border-radius: 10rem;
-    width: 75%;
+    display: inline-block;
+    max-width: 75%;
     border: 1px solid transparent;
   }
   

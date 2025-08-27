@@ -23,7 +23,7 @@ server.post("/chat", (req, res) => {
   if (!userMessage || userMessage.trim() === "") {
     botReply = "Skriv en besked for at chatte!";
   } else {
-    botReply = `Du skrev: ${userMessage}`;
+    botReply = `Det var noget meget klogt du sagde. Hvis jeg husker ret, var det noget i retningen af "${userMessage}"`;
 
     messages.push({ sender: "Bruger", text: userMessage });
     messages.push({ sender: "Bot", text: botReply });
