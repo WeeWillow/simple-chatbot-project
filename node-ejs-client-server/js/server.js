@@ -1,4 +1,3 @@
-import { error } from "console";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -52,21 +51,24 @@ server.get("/", (req, res) => {
 
 server.post("/chat", (req, res) => {
   let userMessage = req.body.message;
-  userMessage = sanitiseInput(userMessage);
+
+  userMessage = sanitiseInput(userMessage); //sanitises user input before use
 
   let botReply = "";
   let error = "";
 
+  // validation of input
   if (!userMessage || userMessage.trim() === "") {
     error = "Du skal skrive en besked!";
     botReply = "Skriv en besked for at chatte!";
   } else if (userMessage.length < 2) {
     error = "Beskeden skal være mindst 2 tegn lang!";
     botReply = "Din besked er for kort. Prøv igen!";
-  } else if (userMessage.length > 500) {
+  } else if (userMessage.length >= 500) {
     error = "Beskeden er for lang (max 500 tegn)!";
     botReply = "Din besked er for lang. Prøv at gøre den kortere!";
   } else {
+    // regular chat logic after validation
     const lowerMessage = userMessage.toLowerCase();
     let foundResponse = false;
 
@@ -85,14 +87,16 @@ server.post("/chat", (req, res) => {
     }
 
     if (!foundResponse) {
-      botReply = `Du skrev: "${userMessage}". Prøv at skrive "hej" eller "hjælp"!`;
+      botReply = `Du skrev: "${userMessage}" - prøv at skrive "hej" eller "hjælp"!`;
     }
 
-    messages.push({ sender: "Bruger", text: userMessage });
-    messages.push({ sender: "Bot", text: botReply });
+    if (!error) {
+      messages.push({ sender: "Bruger", text: userMessage });
+      messages.push({ sender: "Bot", text: botReply });
+    }
   }
 
-  res.render("index", { messages, botReply });
+  res.render("index", { messages, botReply, error });
 });
 
 server.listen(4000, () => console.log("Server running at https://localhost:4000"));
