@@ -1,8 +1,9 @@
+import { error } from "console";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 
-const responses =[
+const responses = [
   {
     keywords: ["hej", "hello", "hi"],
     answers: ["Hej med dig!", "Hello there!", "Hej! Hvordan går det?"]
@@ -35,16 +36,36 @@ server.set("view engine", "ejs");
 server.use(express.static(path.join(__dirname, "../public")));
 server.use(express.urlencoded({ extended: true }));
 
+function sanitiseInput(input) {
+  if (typeof input !== "string") return "";
+
+  return input
+    .replace(/[<>'"]/g, "")
+    .replace(/script/gi, "")
+    .slice(0, 500)
+    .trim();
+}
+
 server.get("/", (req, res) => {
   res.render("index", { messages, botReply: "" });
 })
 
 server.post("/chat", (req, res) => {
-  const userMessage = req.body.message;
+  let userMessage = req.body.message;
+  userMessage = sanitiseInput(userMessage);
+
   let botReply = "";
+  let error = "";
 
   if (!userMessage || userMessage.trim() === "") {
+    error = "Du skal skrive en besked!";
     botReply = "Skriv en besked for at chatte!";
+  } else if (userMessage.length < 2) {
+    error = "Beskeden skal være mindst 2 tegn lang!";
+    botReply = "Din besked er for kort. Prøv igen!";
+  } else if (userMessage.length > 500) {
+    error = "Beskeden er for lang (max 500 tegn)!";
+    botReply = "Din besked er for lang. Prøv at gøre den kortere!";
   } else {
     const lowerMessage = userMessage.toLowerCase();
     let foundResponse = false;
