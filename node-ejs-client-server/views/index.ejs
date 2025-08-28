@@ -16,24 +16,24 @@
     <main class="backdrop-overlay">
 
       <section class="chat-area">
+        <% messages.forEach(msg=> { %>
+          <div class="chat-bubble <%= msg.sender === 'Bruger' ? 'user-message' : 'chat-message' %>">
+            <p>
+              <%= msg.text%>
+            </p>
+          </div>
+          <% }) %>
+      </section>
+
+      <form class="message-box" method="POST" action="/chat">
         <% if (typeof error !=='undefined' && error) { %>
           <div class="error-message" style="color: red; background: #ffe6e6; padding: 10px; margin: 10px 0; border-radius: 5px;">
             <strong>Fejl:</strong>
             <%= error %>
           </div>
           <% } %>
-            <% messages.forEach(msg=> { %>
-              <div class="chat-bubble <%= msg.sender === 'Bruger' ? 'user-message' : 'chat-message' %>">
-                <p>
-                  <%= msg.text%>
-                </p>
-              </div>
-              <% }) %>
-      </section>
-
-      <form class="message-box" method="POST" action="/chat">
-        <input class="message-box-textfield" type="text" name="message" placeholder="Skriv din besked her" required>
-        <button type="submit" class="message-box-btn">&#10148;</button>
+            <input class="message-box-textfield" type="text" name="message" placeholder="Skriv din besked her" required>
+            <button type="submit" class="message-box-btn">&#10148;</button>
       </form>
     </main>
   </body>
