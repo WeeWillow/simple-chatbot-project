@@ -25,15 +25,27 @@
           <% }) %>
       </section>
 
+      <section class="teach-bot">
+        <h3>Lær botten noget nyt</h3>
+        <form method="POST" action="/add-response">
+          <input type="text" name="keyword" placeholder="Nøgleord (fx 'kage')" required />
+          <input type="text" name="answer" placeholder="Svar (fx 'Jeg elsker chokoladekage!')" required />
+          <button type="submit">Tilføj svar</button>
+        </form>
+      </section>
+
       <form class="message-box" method="POST" action="/chat">
         <% if (typeof error !=='undefined' && error) { %>
-          <div class="error-message" style="color: red; background: #ffe6e6; padding: 10px; margin: 10px 0; border-radius: 5px;">
-            <strong>Fejl:</strong>
-            <%= error %>
+          <div class="error-message">
+            <p>
+              <%= error %>
+            </p>
           </div>
           <% } %>
-            <input class="message-box-textfield" type="text" name="message" placeholder="Skriv din besked her" required>
-            <button type="submit" class="message-box-btn">&#10148;</button>
+            <div class="message-input">
+              <input class="message-box-textfield" type="text" name="message" placeholder="Skriv din besked her" required>
+              <button type="submit" class="message-box-btn">&#10148;</button>
+            </div>
       </form>
     </main>
   </body>

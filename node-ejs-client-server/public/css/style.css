@@ -19,7 +19,7 @@ main {
   z-index: 1;
   padding: 4vh 4vh 2vh;
   margin: 0 auto;
-  max-width: 1000px;
+  max-width: 800px;
 }
 
 .noise {
@@ -51,7 +51,7 @@ main {
     max-width: 75%;
     border: 1px solid transparent;
   }
-  
+
   .user-message {
     box-shadow: 10px 20px 10px -10px rgba(0, 0, 0, 0.34);
     border-color: hsl(243, 43%, 45%);
@@ -64,46 +64,61 @@ main {
   }
 }
 
+.error-message {
+  border: 2px solid red;
+  color: red;
+  background: rgba(255, 0, 0, 0.171);
+  width: fit-content;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
 .message-box {
-  display: flex;
   gap: 0.5rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
 
-  .message-box-textfield {
-    flex: 1 1 0;
-    min-width: 0;
-    border-radius: 10rem;
-    height: 100%;
-    border: 1px solid transparent;
-    background: hsl(243, 30%, 14%);
-    padding: 0.2rem 1rem;
-    color: rgba(255, 255, 255, 0.5);
-    transition: all 150ms ease-in-out;
-    &:focus-visible {
-      outline: 1px solid hsl(243, 43%, 45%);
-    }
-    &:hover {
-      border: 1px solid hsl(243, 43%, 45%);
-    }
-  }
-
-  .message-box-btn {
-    flex: 0 0 content;
+  .message-input {
     display: flex;
+    gap: 0.5rem;
     align-items: center;
-    justify-content: center;
-    min-width: 0;
-    padding: 0.7rem 0.75rem 0.75rem 0.9rem;
-    font-size: 1.5rem;
-    border-radius: 50rem;
-    aspect-ratio: 1/1;
-    color: rgba(255, 255, 255, 0.7);
-    border: 1px solid hsl(243, 43%, 45%);
-    background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
-    transition: all 150ms ease-in-out;
-    &:hover {
-      cursor: pointer;
-      transform: scale(1.03);
+
+    .message-box-textfield {
+      flex: 1 1 0;
+      min-width: 0;
+      border-radius: 10rem;
+      height: 100%;
+      border: 1px solid transparent;
+      background: hsl(243, 30%, 14%);
+      padding: 0.2rem 1rem;
+      color: rgba(255, 255, 255, 0.5);
+      transition: all 150ms ease-in-out;
+      &:focus-visible {
+        outline: 1px solid hsl(243, 43%, 45%);
+      }
+      &:hover {
+        border: 1px solid hsl(243, 43%, 45%);
+      }
+    }
+
+    .message-box-btn {
+      flex: 0 0 content;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 0.7rem 0.75rem 0.75rem 0.9rem;
+      font-size: 1.5rem;
+      border-radius: 50rem;
+      aspect-ratio: 1/1;
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid hsl(243, 43%, 45%);
+      background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
+      transition: all 150ms ease-in-out;
+      &:hover {
+        cursor: pointer;
+        transform: scale(1.03);
+      }
     }
   }
 }
