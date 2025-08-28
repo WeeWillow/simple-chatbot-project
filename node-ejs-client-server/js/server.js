@@ -50,53 +50,20 @@ server.get("/", (req, res) => {
 })
 
 server.post("/chat", (req, res) => {
-  let userMessage = req.body.message;
-
+  const userMessage = req.body.message.toLowerCase().trim();
   userMessage = sanitiseInput(userMessage); //sanitises user input before use
+  let botReply = "Jeg forstod ikke din besked. Prøv at spørge på en anden måde.";
 
-  let botReply = "";
-  let error = "";
 
-  // validation of input
-  if (!userMessage || userMessage.trim() === "") {
-    error = "Du skal skrive en besked!";
-    botReply = "Skriv en besked for at chatte!";
-  } else if (userMessage.length < 2) {
-    error = "Beskeden skal være mindst 2 tegn lang!";
-    botReply = "Din besked er for kort. Prøv igen!";
-  } else if (userMessage.length >= 500) {
-    error = "Beskeden er for lang (max 500 tegn)!";
-    botReply = "Din besked er for lang. Prøv at gøre den kortere!";
-  } else {
-    // regular chat logic after validation
-    const lowerMessage = userMessage.toLowerCase();
-    let foundResponse = false;
-
-    for (let response of responses) {
-      for (let keyword of response.keywords) {
-        if (lowerMessage.includes(keyword)) {
-          const randomIndex = Math.floor(
-            Math.random() * response.answers.length
-          );
-          botReply = response.answers[randomIndex];
-          foundResponse = true;
-          break;
-        }
-      }
-      if (foundResponse) break;
+  //loop through all response objects
+  responses.forEach(resp => {
+    // check if any keywords match user message
+    if (resp.keywords.some(keyword => userMessage.includes(keyword))) {
+      botReply = resp.answers[0];
     }
-
-    if (!foundResponse) {
-      botReply = `Du skrev: "${userMessage}" - prøv at skrive "hej" eller "hjælp"!`;
-    }
-
-    if (!error) {
-      messages.push({ sender: "Bruger", text: userMessage });
-      messages.push({ sender: "Bot", text: botReply });
-    }
-  }
-
+  });
   res.render("index", { messages, botReply, error });
 });
+
 
 server.listen(4000, () => console.log("Server running at https://localhost:4000"));
