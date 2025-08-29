@@ -58,7 +58,7 @@ main {
     background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
     align-self: end;
   }
-  .chat-message {
+  .bot-message {
     background: hsl(243, 30%, 14%);
     align-self: start;
   }

@@ -16,18 +16,34 @@
     <main class="backdrop-overlay">
 
       <section class="chat-area">
-        <!-- Chat bubbles -->
-        <div class="chat-bubble user-message">
-          <p><!-- USER_MESSAGE_PLACEHOLDER -->This is the user's first message</p>
-        </div>
-        <div class="chat-bubble chat-message">
-          <p><!-- BOT_MESSAGE_PLACEHOLDER -->This is the chat's response</p>
-        </div>
-        <!-- Flere chat-bobler kan tilføjes dynamisk her -->
+
+        <article>
+          <header class="bubble-meta">
+            <img src="/avatars/user.png" alt="User avatar">
+            <span>You</span>
+          </header>
+          <div class="chat-bubble user-message">
+            <p>This is the user's first message</p>
+          </div>
+          <footer class="bubble-footer">
+            <time datetime="2025-08-29T14:32">14:32</time>
+          </footer>
+        </article>
+        
+        <article>
+          <header class="bubble-meta">
+            <img src="/avatars/bot.png" alt="Chatbot avatar">
+            <span>Chatbot</span>
+          </header>
+          <div class="chat-bubble bot-message">
+            <p>This is the chat's response</p>
+          </div>
+          <footer class="bubble-footer">
+            <time datetime="2025-08-29T14:33">14:33</time>
+          </footer>
+        </article>
+
       </section>
-
-
-      <!-- Fejlbesked -->
 
       <form class="message-box" method="POST" action="/submit">
         <div class="error-message">

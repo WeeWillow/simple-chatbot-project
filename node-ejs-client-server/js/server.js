@@ -3,6 +3,7 @@ import responses from "../responses.js";
 import { sanitiseInput } from "../helperFunctions.js";
 import path from "path";
 import { fileURLToPath } from "url";
+import { timeStamp } from "console";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,9 +60,49 @@ server.post("/add-response", (req, res) => {
 
   // validate input
   if (!keyword || !answer) {
-    
+    console.log("Fejl: Keyword eller answer mangler");
+    return res.redirect("/?error=missing_fields");
   }
-})
+
+  if (keyword.trim().length === 0 || answer.trim().length === 0){
+    console.log("Fejl: Tomme felter");
+    return res.redirect("/?error=empty_fields");
+  }
+
+  // sanitise input
+  const cleanKeyword = keyword.trim().toLowerCase();
+  const cleanAnswer = answer.trim();
+
+  // check if keyword exists
+  const existingResponse = responses.find(resp =>
+    resp.keywords.some(kw => kw === cleanKeyword)
+  );
+
+  if (existingResponse) {
+    // add to existing response
+    existingResponse.answers.push(cleanAnswer);
+    console.log(`Tilføjet nyt svar til eksisterende keyword: ${cleanKeyword}`);
+  } else {
+    // create new response-object
+    responses.push({
+      keywords: [cleanKeyword],
+      answers: [cleanAnswer]
+    });
+    console.log(`Oprettet nyt keyword: ${cleanKeyword}`);
+  }
+
+  // save user-taught response separately
+  if (!global.userLearnedResponses) {
+    global.userLearnedResponses = [];
+  }
+  global.userLearnedResponses.push({
+    keyword: cleanKeyword,
+    answer: cleanAnswer,
+    timestamp: new Date()
+  });
+
+  res.redirect("/?success=response_added");
+});
 
 
 server.listen(4000, () => console.log("Server running at https://localhost:4000"));

@@ -17,7 +17,7 @@
 
       <section class="chat-area">
         <% messages.forEach(msg=> { %>
-          <div class="chat-bubble <%= msg.sender === 'Bruger' ? 'user-message' : 'chat-message' %>">
+          <div class="chat-bubble <%= msg.sender === 'Bruger' ? 'user-message' : 'bot-message' %>">
             <p>
               <%= msg.text%>
             </p>
