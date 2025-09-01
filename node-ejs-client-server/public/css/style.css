@@ -58,6 +58,25 @@ main {
     .bubble-meta {
       display: flex;
       flex-direction: column;
+
+      img {
+        display: none;
+      }
+
+      span {
+        padding: .15rem .75rem;
+      }
+
+      &.user {
+        span {
+          align-self: end;
+        }
+      }
+      &.bot {
+        span {
+          align-self: start;
+        }
+      }
     }
 
     &.user {
