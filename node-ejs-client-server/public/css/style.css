@@ -31,10 +31,13 @@ main {
     transparent 80%;
 }
 
+
+
 .backdrop-overlay {
   backdrop-filter: blur(40px);
 }
 
+/*#region chat area*/
 .chat-area {
   height: 100%;
   width: 100%;
@@ -44,25 +47,62 @@ main {
   color: rgba(255, 255, 255, 0.7);
   overflow-y: auto;
 
-  .chat-bubble {
-    padding: 0.7rem 1rem 0.85rem;
-    border-radius: 10rem;
+  .bubble-wrapper {
     display: inline-block;
     max-width: 75%;
-    border: 1px solid transparent;
-  }
 
-  .user-message {
-    box-shadow: 10px 20px 10px -10px rgba(0, 0, 0, 0.34);
-    border-color: hsl(243, 43%, 45%);
-    background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
-    align-self: end;
-  }
-  .bot-message {
-    background: hsl(243, 30%, 14%);
-    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .bubble-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &.user {
+      align-self: end;
+
+      .bubble-footer {
+        align-self: end;
+      }
+    }
+    &.bot {
+      align-self: start;
+
+      .bubble-footer {
+        align-self: start;
+      }
+    }
+
+    .chat-bubble {
+      padding: 0.7rem 1rem 0.85rem;
+      border-radius: 10rem;
+      border: 1px solid transparent;
+      &.user {
+        box-shadow: 5px 15px 10px -10px rgba(0, 0, 0, 0.34);
+        border-color: hsl(243, 43%, 45%);
+        background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
+      }
+
+      &.bot {
+        background: hsl(243, 30%, 14%);
+      }
+    }
+
+    .bubble-footer {
+      padding: 0.25rem 0.5rem 0 0;
+      font-size: 0.75rem;
+      color: hsla(246, 100%, 86%, 0.5);
+      transition: all 250ms ease-in-out;
+      &:hover {
+        cursor: default;
+        color: hsla(0, 0%, 100%, 0.8);
+      }
+    }
   }
 }
+/*#endregion chat area*/
 
 .error-message {
   border: 2px solid red;
@@ -73,6 +113,7 @@ main {
   border-radius: 0.5rem;
 }
 
+/*#region message box */
 .message-box {
   gap: 0.5rem;
   display: flex;
@@ -122,6 +163,7 @@ main {
     }
   }
 }
+/*#endregion message box */
 
 @media screen and (max-width: 700px) {
   main {

@@ -19,6 +19,7 @@ server.get("/", (req, res) => {
   res.render("index", { messages, botReply: "" });
 })
 
+// #region /chat
 server.post("/chat", (req, res) => {
   let userMessage = req.body.message.toLowerCase().trim();
   userMessage = sanitiseInput(userMessage); //sanitises user input before use
@@ -54,7 +55,10 @@ server.post("/chat", (req, res) => {
   // res.render("index", { messages, botReply, error });
   res.redirect("/")
 });
+// #endregion /chat
 
+
+// #region add response
 server.post("/add-response", (req, res) => {
   const { keyword, answer } = req.body;
 
@@ -103,6 +107,7 @@ server.post("/add-response", (req, res) => {
 
   res.redirect("/?success=response_added");
 });
+// #endregion add response
 
 
 server.listen(4000, () => console.log("Server running at https://localhost:4000"));
