@@ -8,4 +8,13 @@ function sanitiseInput(input) {
     .trim();
 }
 
-export { sanitiseInput };
+function normaliseMessages(messages){
+  return messages.map(msg => ({
+    ...msg,
+    isUser: msg.sender === 'Bruger',
+    senderType: msg.sender === 'Bruger' ? 'user' : 'bot',
+    displayName: msg.sender === 'Bruger' ? 'You' : 'Chatbot'
+  }));
+}
+
+export { sanitiseInput, normaliseMessages };

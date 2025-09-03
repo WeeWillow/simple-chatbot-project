@@ -1,6 +1,6 @@
 import express from "express";
 import responses from "../responses.js";
-import { sanitiseInput } from "../helperFunctions.js";
+import { sanitiseInput, normaliseMessages } from "../helperFunctions.js";
 import path from "path";
 import { fileURLToPath } from "url";
 import { timeStamp } from "console";
@@ -22,7 +22,7 @@ server.use(
 server.use(express.urlencoded({ extended: true }));
 
 server.get("/", (req, res) => {
-  res.render("index", { messages, botReply: "" });
+  res.render("index", { messages: normaliseMessages(messages), botReply: "" });
 })
 
 server.post("/chat", (req, res) => {

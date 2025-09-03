@@ -17,14 +17,14 @@
 
       <section class="chat-area">
         <% messages.forEach(msg=> { %>
-          <article class="bubble-wrapper <%= msg.sender === 'Bruger' ? 'user' : 'bot' %>">
-            <header class="bubble-meta <%= msg.sender === 'Bruger' ? 'user' : 'bot' %>">
-              <img src="/avatars/<%= msg.sender === 'Bruger' ? 'user' : 'bot' %>.png" alt="<%= msg.sender === 'Bruger' ? 'User' : 'Chatbot' %> avatar">
+          <article class="bubble-wrapper <%= msg.senderType %>">
+            <header class="bubble-meta <%= msg.senderType %>">
+              <img src="/avatars/<%= msg.senderType %>.png" alt="<%= msg.senderType %> avatar">
               <span>
-                <%= msg.sender==='Bruger' ? 'You' : 'Bot' %>
+                <%= msg.displayName %>
               </span>
             </header>
-            <div class="chat-bubble <%= msg.sender === 'Bruger' ? 'user' : 'bot' %>">
+            <div class="chat-bubble <%= msg.senderType %>">
               <p>
                 <%= msg.text%>
               </p>
