@@ -12,7 +12,13 @@ const server = express();
 const messages = [];
 
 server.set("view engine", "ejs");
-server.use(express.static(path.join(__dirname, "../public")));
+// server.use(express.static(path.join(__dirname, "../public")));
+server.use(
+  express.static('public', {
+    maxAge: '1d'
+  })
+);
+
 server.use(express.urlencoded({ extended: true }));
 
 server.get("/", (req, res) => {
@@ -49,19 +55,19 @@ server.post("/chat", (req, res) => {
     });
   }
 
-  messages.push({ 
-    sender: "Bruger", 
+  messages.push({
+    sender: "Bruger",
     text: req.body.message,
     time: new Date().toLocaleString("da-DK"),
     timestamp: new Date()
-   });
+  });
 
-  messages.push({ 
-    sender: "Bot", 
+  messages.push({
+    sender: "Bot",
     text: botReply,
     time: new Date().toLocaleString("da-DK"),
     timestamp: new Date()
-   });
+  });
   // res.render("index", { messages, botReply, error });
   res.redirect("/")
 });
@@ -75,7 +81,7 @@ server.post("/add-response", (req, res) => {
     return res.redirect("/?error=missing_fields");
   }
 
-  if (keyword.trim().length === 0 || answer.trim().length === 0){
+  if (keyword.trim().length === 0 || answer.trim().length === 0) {
     console.log("Fejl: Tomme felter");
     return res.redirect("/?error=empty_fields");
   }
