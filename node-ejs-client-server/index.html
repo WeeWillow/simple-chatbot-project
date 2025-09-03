@@ -45,6 +45,15 @@
 
       </section>
 
+      <section class="teach-bot">
+        <h3>Lær botten noget nyt</h3>
+        <form method="POST" action="/add-response">
+          <input type="text" name="keyword" placeholder="Nøgleord (fx 'kage')" required />
+          <input type="text" name="answer" placeholder="Svar (fx 'Jeg elsker chokoladekage!')" required />
+          <button type="submit">Tilføj svar</button>
+        </form>
+      </section>
+
       <form class="message-box" method="POST" action="/submit">
         <div class="error-message">
           <p>skete en error</p>
