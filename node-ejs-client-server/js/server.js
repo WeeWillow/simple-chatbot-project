@@ -19,7 +19,6 @@ server.get("/", (req, res) => {
   res.render("index", { messages, botReply: "" });
 })
 
-// #region /chat
 server.post("/chat", (req, res) => {
   let userMessage = req.body.message.toLowerCase().trim();
   userMessage = sanitiseInput(userMessage); //sanitises user input before use
@@ -50,15 +49,23 @@ server.post("/chat", (req, res) => {
     });
   }
 
-  messages.push({ sender: "Bruger", text: req.body.message });
-  messages.push({ sender: "Bot", text: botReply });
+  messages.push({ 
+    sender: "Bruger", 
+    text: req.body.message,
+    time: new Date().toLocaleString("da-DK"),
+    timestamp: new Date()
+   });
+
+  messages.push({ 
+    sender: "Bot", 
+    text: botReply,
+    time: new Date().toLocaleString("da-DK"),
+    timestamp: new Date()
+   });
   // res.render("index", { messages, botReply, error });
   res.redirect("/")
 });
-// #endregion /chat
 
-
-// #region add response
 server.post("/add-response", (req, res) => {
   const { keyword, answer } = req.body;
 
@@ -107,7 +114,6 @@ server.post("/add-response", (req, res) => {
 
   res.redirect("/?success=response_added");
 });
-// #endregion add response
 
 
 server.listen(4000, () => console.log("Server running at https://localhost:4000"));
