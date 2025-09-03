@@ -47,10 +47,10 @@
 
       <section class="teach-bot">
         <h3>Lær botten noget nyt</h3>
-        <form method="POST" action="/add-response">
-          <input type="text" name="keyword" placeholder="Nøgleord (fx 'kage')" required />
-          <input type="text" name="answer" placeholder="Svar (fx 'Jeg elsker chokoladekage!')" required />
-          <button type="submit">Tilføj svar</button>
+        <form class="teach-form" method="POST" action="/add-response">
+          <input class="teach-keyword" type="text" name="keyword" placeholder="Nøgleord (fx 'kage')" required />
+          <input class="teach-answer" type="text" name="answer" placeholder="Svar (fx 'Jeg elsker chokoladekage!')" required />
+          <button class="teach-btn" type="submit">Tilføj svar</button>
         </form>
       </section>
 

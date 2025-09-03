@@ -31,8 +31,6 @@ main {
     transparent 80%;
 }
 
-
-
 .backdrop-overlay {
   backdrop-filter: blur(40px);
 }
@@ -64,7 +62,7 @@ main {
       }
 
       span {
-        padding: .15rem .75rem;
+        padding: 0.15rem 0.75rem;
       }
 
       &.user {
@@ -123,6 +121,40 @@ main {
 }
 /*#endregion chat area*/
 
+.teach-bot {
+  h3 {
+    color: #fff;
+    padding: 0.5rem 0;
+  }
+
+  .teach-form {
+    display: flex;
+    gap: .5rem;
+
+    input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      background: hsl(243, 30%, 14%);
+      border: none;
+      border-radius: 0.5rem;
+    }
+
+    .teach-btn {
+      padding: 0.5rem 1rem;
+      border-radius: .25rem;
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid hsl(243, 43%, 45%);
+      background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
+      transition: all 150ms ease-in-out;
+      &:hover {
+        cursor: pointer;
+        transform: scale(1.03);
+      }
+    }
+  }
+}
+
 .error-message {
   border: 2px solid red;
   color: red;
@@ -160,26 +192,26 @@ main {
         border: 1px solid hsl(243, 43%, 45%);
       }
     }
+  }
+}
 
-    .message-box-btn {
-      flex: 0 0 content;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-      padding: 0.7rem 0.75rem 0.75rem 0.9rem;
-      font-size: 1.5rem;
-      border-radius: 50rem;
-      aspect-ratio: 1/1;
-      color: rgba(255, 255, 255, 0.7);
-      border: 1px solid hsl(243, 43%, 45%);
-      background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
-      transition: all 150ms ease-in-out;
-      &:hover {
-        cursor: pointer;
-        transform: scale(1.03);
-      }
-    }
+.message-box-btn {
+  flex: 0 0 content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.7rem 0.75rem 0.75rem 0.9rem;
+  font-size: 1.5rem;
+  border-radius: 50rem;
+  aspect-ratio: 1/1;
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid hsl(243, 43%, 45%);
+  background: linear-gradient(131deg, rgba(53, 49, 131, 0.832) 50%, rgba(25, 25, 64, 0.83) 200%);
+  transition: all 150ms ease-in-out;
+  &:hover {
+    cursor: pointer;
+    transform: scale(1.03);
   }
 }
 /*#endregion message box */
