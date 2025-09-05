@@ -15,7 +15,7 @@ server.set("view engine", "ejs");
 // server.use(express.static(path.join(__dirname, "../public")));
 server.use(
   express.static('public', {
-    maxAge: '1d'
+    maxAge: '5s'
   })
 );
 
