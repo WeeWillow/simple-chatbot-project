@@ -58,7 +58,7 @@ server.post("/chat", (req, res) => {
   messages.push({
     sender: "Bruger",
     text: req.body.message,
-    time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }),
+    time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
     date: new Date().toLocaleDateString("en-GB"),
     timestamp: new Date()
   });
@@ -66,7 +66,7 @@ server.post("/chat", (req, res) => {
   messages.push({
     sender: "Bot",
     text: botReply,
-    time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }),
+    time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
     date: new Date().toLocaleDateString("en-GB"),
     timestamp: new Date()
   });
