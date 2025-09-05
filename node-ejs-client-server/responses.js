@@ -1,5 +1,6 @@
 const responses = [
   {
+    category: "greeting",
     keywords: ["hej", "hello", "hi", "hallo", "hey", "hejsa"],
     answers: [
       "Hej med dig!",
@@ -11,6 +12,7 @@ const responses = [
     ]
   },
   {
+    category: "positive_feelings",
     keywords: ["godt", "fint", "okay", "glad", "super"],
     answers: [
       "Det er dejligt at høre 😄",
@@ -20,6 +22,7 @@ const responses = [
     ]
   },
   {
+    category: "negative_feelings",
     keywords: ["træt", "ked af det", "trist", "dårligt", "øv"],
     answers: [
       "Øv, det er jeg ked af at høre ❤️",
@@ -29,6 +32,7 @@ const responses = [
     ]
   },
   {
+    category: "anger",
     keywords: ["sur", "vred", "irriteret", "frustreret"],
     answers: [
       "Det lyder ikke rart 😕",
@@ -38,6 +42,7 @@ const responses = [
     ]
   },
   {
+    category: "thanks",
     keywords: ["tak", "mange tak", "thanks", "thx", "takker"],
     answers: [
       "Det var så lidt!",
@@ -49,6 +54,7 @@ const responses = [
     ]
   },
   {
+    category: "smalltalk",
     keywords: ["hvordan går det", "hvordan har du det", "går det godt"],
     answers: [
       "Jeg har det fint, tak!",
@@ -58,6 +64,7 @@ const responses = [
     ]
   },
   {
+    category: "goodbye",
     keywords: ["farvel", "bye", "ses", "vi ses", "hej hej"],
     answers: [
       "Farvel!",
@@ -67,6 +74,7 @@ const responses = [
     ]
   },
   {
+    category: "help",
     keywords: ["hjælp", "help", "kan du hjælpe mig", "hjælp mig"],
     answers: [
       "Jeg kan hjælpe dig med at chatte!",
@@ -76,6 +84,7 @@ const responses = [
     ]
   },
   {
+    category: "opinion_pink",
     keywords: ["pink", "hvad synes du om pink", "yndlingsfarve"],
     answers: [
       "Pink er sgu' den værste farve på jorden!",
@@ -84,8 +93,8 @@ const responses = [
       "Hmm, jeg er ikke så vild med pink – hvad med dig?"
     ]
   },
-  // nye kategorier:
   {
+    category: "food",
     keywords: ["pizza", "burger", "is", "kaffe", "mad", "sulten"],
     answers: [
       "Mmm, pizza er altid en vinder 🍕",
@@ -95,6 +104,7 @@ const responses = [
     ]
   },
   {
+    category: "weather",
     keywords: ["vejr", "sol", "regn", "sne", "varmt", "koldt"],
     answers: [
       "Det danske vejr er altid uforudsigeligt 🌦️",
@@ -104,6 +114,7 @@ const responses = [
     ]
   },
   {
+    category: "mixed_feelings",
     keywords: ["glad", "trist", "træt", "sur", "ked af det", "energisk"],
     answers: [
       "Det er dejligt at være glad 😄",
@@ -113,6 +124,7 @@ const responses = [
     ]
   },
   {
+    category: "hobbies",
     keywords: ["læse", "spille", "løbe", "se film", "hobby", "gaming", "musik"],
     answers: [
       "Det lyder som en fed hobby!",
@@ -122,6 +134,7 @@ const responses = [
     ]
   },
   {
+    category: "time",
     keywords: ["morgen", "aften", "weekend", "ferie", "tid", "klokken"],
     answers: [
       "Morgenmad er det vigtigste måltid på dagen! 🥐",
@@ -131,6 +144,7 @@ const responses = [
     ]
   },
   {
+    category: "compliments",
     keywords: ["du er sød", "du er klog", "flot bot", "tak bot"],
     answers: [
       "Årh tak, du er også ret cool 😎",
@@ -140,6 +154,7 @@ const responses = [
     ]
   },
   {
+    category: "identity",
     keywords: ["hvem er du", "hvad kan du", "hvad er du", "er du en bot"],
     answers: [
       "Jeg er en simpel chatbot 🤖",
